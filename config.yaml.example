@@ -1,0 +1,16 @@
+# MQTT 连接配置
+mqtt:
+  broker: wss://mqtt.example.com/mqtt
+  username: myuser
+  password: mypassword
+  base_topic: homepage
+
+# 设备列表
+devices:
+  - id: device-1
+    name: 设备1
+    icon: lightbulb
+
+  - id: device-2
+    name: 设备2
+    icon: folder

@@ -1,0 +1,8 @@
+services:
+  mqtt-switch-web:
+    build: .
+    restart: unless-stopped
+    ports:
+      - "3100:3000"
+    env_file:
+      - .env
