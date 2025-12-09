@@ -1,30 +1,32 @@
-import { readFileSync } from 'fs'
-import { resolve } from 'path'
-import yaml from 'js-yaml'
+import jwt from 'jsonwebtoken'
+import { getConfig } from '../utils/config'
 
-interface Device {
-  id: string
-  name: string
-  icon?: string
-}
+export default defineEventHandler((event) => {
+  const config = getConfig()
 
-interface Config {
-  mqtt: {
-    broker: string
-    username: string
-    password: string
-    base_topic: string
+  // 从 Authorization header 获取 token
+  const authHeader = getHeader(event, 'authorization')
+  const token = authHeader?.replace('Bearer ', '')
+
+  if (!token) {
+    throw createError({
+      statusCode: 401,
+      message: '未授权访问'
+    })
   }
-  devices: Device[]
-}
 
-let cachedConfig: Config | null = null
-
-export default defineEventHandler(() => {
-  if (!cachedConfig) {
-    const configPath = resolve(process.cwd(), 'config.yaml')
-    const fileContent = readFileSync(configPath, 'utf-8')
-    cachedConfig = yaml.load(fileContent) as Config
+  try {
+    jwt.verify(token, config.auth.jwt_secret)
+  } catch {
+    throw createError({
+      statusCode: 401,
+      message: 'Token 无效或已过期'
+    })
   }
-  return cachedConfig
+
+  // 返回配置（不包含 auth 部分）
+  return {
+    mqtt: config.mqtt,
+    devices: config.devices
+  }
 })

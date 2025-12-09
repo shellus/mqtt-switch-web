@@ -1,3 +1,8 @@
+# 认证配置
+auth:
+  password: your-password-here
+  jwt_secret: your-random-jwt-secret-key-here  # 用于签发 JWT，请使用随机字符串
+
 # MQTT 连接配置
 mqtt:
   broker: wss://mqtt.example.com/mqtt

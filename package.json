@@ -11,12 +11,14 @@
   },
   "dependencies": {
     "js-yaml": "^4.1.1",
+    "jsonwebtoken": "^9.0.3",
     "mqtt": "^5.14.1",
     "nuxt": "^3.20.1",
     "vue": "^3.5.25",
     "vue-router": "^4.6.3"
   },
   "devDependencies": {
-    "@types/js-yaml": "^4.0.9"
+    "@types/js-yaml": "^4.0.9",
+    "@types/jsonwebtoken": "^9.0.10"
   }
 }
