@@ -38,20 +38,18 @@ export function useAuth() {
   const getToken = () => token.value
 
   // 带认证的 fetch
-  const authFetch = async <T>(url: string, options?: RequestInit): Promise<T> => {
+  const authFetch = async <T>(url: string, options?: Parameters<typeof $fetch>[1]) => {
     if (!token.value) {
       throw new Error('未登录')
     }
 
-    const response = await $fetch<T>(url, {
+    return $fetch<T>(url, {
       ...options,
       headers: {
         ...options?.headers,
         Authorization: `Bearer ${token.value}`
       }
     })
-
-    return response
   }
 
   return {
