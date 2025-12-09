@@ -1,8 +1,9 @@
 services:
   mqtt-switch-web:
     build: .
+    image: shellus/mqtt-switch-web
     restart: unless-stopped
     ports:
-      - "3100:3000"
-    env_file:
-      - .env
+      - "3000:3000"
+    volumes:
+      - ./config.yaml:/app/config.yaml:ro

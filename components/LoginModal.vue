@@ -37,11 +37,21 @@ const handleSubmit = async () => {
       <h2>登录</h2>
       <p class="hint">请输入密码以访问控制面板</p>
 
-      <form @submit.prevent="handleSubmit">
+      <form @submit.prevent="handleSubmit" autocomplete="on">
+        <!-- 隐藏的用户名字段，让浏览器识别为登录表单 -->
+        <input
+          type="text"
+          name="username"
+          autocomplete="username"
+          value=""
+          style="display: none;"
+        />
         <input
           v-model="password"
           type="password"
+          name="password"
           placeholder="密码"
+          autocomplete="current-password"
           :disabled="loading"
           autofocus
         />
